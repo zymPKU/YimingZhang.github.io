@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张一铭 | 个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        'macaron-blue': '#E0F2F1',
+                        'macaron-pink': '#FCE4EC',
+                        'macaron-purple': '#F3E5F5',
+                        'macaron-yellow': '#FFF8E1',
+                        'macaron-green': '#E8F5E9',
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'colorful': '0 10px 30px -5px rgba(100, 100, 250, 0.1)',
+                        'neon': '0 0 20px rgba(59, 130, 246, 0.5)', 
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(224, 242, 241, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 90% 50%, rgba(252, 228, 236, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(243, 229, 245, 0.4) 0%, transparent 40%);
+            color: #1d1d1f;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+            border-color: #fff;
+        }
+
+        /* 针对不同卡片的微弱色调 */
+        .card-tint-blue:hover { box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.15); border-color: rgba(191, 219, 254, 0.5); }
+        .card-tint-purple:hover { box-shadow: 0 20px 40px -12px rgba(147, 51, 234, 0.15); border-color: rgba(233, 213, 255, 0.5); }
+        .card-tint-green:hover { box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.15); border-color: rgba(167, 243, 208, 0.5); }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 镭射渐变字体 */
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #c026d3 50%, #db2777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 6s ease infinite;
+        }
+        
+        .gradient-text-sub {
+            background: linear-gradient(90deg, #475569 0%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Tab 切换动画 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 24px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #e2e8f0;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+        }
+        .group:hover .timeline-dot {
+            border-color: #6366f1;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        /* 马卡龙标签云样式 */
+        .tag-cloud-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            margin: 0.3rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid transparent;
+            cursor: default;
+        }
+        .tag-cloud-item:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* 颜色变体 */
+        .tag-gold {
+            background: linear-gradient(145deg, #FFFDE7, #FFF8E1);
+            color: #B45309;
+            border-color: rgba(252, 211, 77, 0.3);
+        }
+        .tag-blue {
+            background: linear-gradient(145deg, #F0F9FF, #E0F2FE);
+            color: #0369A1;
+            border-color: rgba(186, 230, 253, 0.3);
+        }
+        .tag-green {
+            background: linear-gradient(145deg, #F0FDF4, #DCFCE7);
+            color: #15803D;
+            border-color: rgba(134, 239, 172, 0.3);
+        }
+        .tag-purple {
+            background: linear-gradient(145deg, #FAF5FF, #F3E8FF);
+            color: #7E22CE;
+            border-color: rgba(216, 180, 254, 0.3);
+        }
+        .tag-pink {
+            background: linear-gradient(145deg, #FDF2F8, #FCE7F3);
+            color: #BE185D;
+            border-color: rgba(249, 168, 212, 0.3);
+        }
+        /* 新增浅棕色 */
+        .tag-brown {
+            background: linear-gradient(145deg, #fff7ed, #ffedd5);
+            color: #9a3412;
+            border-color: rgba(253, 186, 116, 0.3);
+        }
+
+        /* 详情展开动画 */
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* 更平滑 */
+        }
+        .expanded .expandable-content {
+            max-height: 800px; /* 恢复适合纯文字的高度 */
+            opacity: 1;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f1f5f9;
+        }
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+        .expanded .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-100 selection:text-pink-900">
+
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-lg border-b border-white/50 px-6 py-4 flex justify-center items-center shadow-sm">
+        <div class="text-sm font-bold tracking-[0.2em] uppercase gradient-text-sub">Yiming Zhang</div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="relative pt-40 pb-16 px-6 max-w-4xl mx-auto text-center animate-fade-in-up">
+        <div class="absolute top-20 left-20 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-40 right-20 w-40 h-40 bg-purple-200/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="inline-block mb-8 animate-float">
+            <span class="px-4 py-1.5 text-xs font-bold tracking-widest text-blue-700 uppercase border border-blue-100 rounded-full bg-blue-50/80 shadow-sm backdrop-blur-sm">
+                <i class="fas fa-university mr-1"></i> Peking University
+            </span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 gradient-text pb-2 drop-shadow-sm">
+            张一铭
+        </h1>
+
+        <p class="text-xl text-slate-600 font-light max-w-2xl mx-auto leading-relaxed mb-8">
+            自然地理学硕士 <span class="text-slate-300 mx-3 font-thin">|</span> 经济学双学位<br>
+            <span class="text-base text-slate-500 mt-2 block">专注于气候变化减缓与适应、绿色金融与ESG策略研究</span>
+        </p>
+
+        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm text-slate-500 font-medium mb-12">
+            <a href="mailto:zhangyiming@stu.pku.edu.cn" class="hover:text-blue-600 transition-colors px-3 py-1 rounded-lg hover:bg-blue-50">
+                <i class="far fa-envelope mr-1.5"></i>zhangyiming@stu.pku.edu.cn
+            </a>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span class="hover:text-blue-600 transition-colors px-3 py-1 rounded-lg hover:bg-blue-50 cursor-default">
+                <i class="fas fa-phone mr-1.5"></i>138-1072-6715
+            </span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span class="px-3 py-1 rounded-lg cursor-default">
+                <i class="fas fa-map-marker-alt mr-1.5 text-pink-400"></i>北京大学
+            </span>
+        </div>
+
+        <div class="border-t border-slate-200/60 pt-8 flex justify-center gap-8 md:gap-20">
+            <div class="text-center group">
+                <div class="text-3xl font-bold text-slate-800 group-hover:text-blue-600 transition-colors">3.74</div>
+                <div class="text-[10px] font-bold text-blue-400 uppercase tracking-wider mt-1 bg-blue-50 px-2 py-0.5 rounded-full inline-block">GPA (Top 10%)</div>
+            </div>
+            <div class="text-center group">
+                <div class="text-3xl font-bold text-slate-800 group-hover:text-purple-600 transition-colors">Top 1</div>
+                <div class="text-[10px] font-bold text-purple-400 uppercase tracking-wider mt-1 bg-purple-50 px-2 py-0.5 rounded-full inline-block">多次综测排名</div>
+            </div>
+            <div class="text-center group">
+                <div class="text-3xl font-bold text-slate-800 group-hover:text-pink-600 transition-colors">20+</div>
+                <div class="text-[10px] font-bold text-pink-400 uppercase tracking-wider mt-1 bg-pink-50 px-2 py-0.5 rounded-full inline-block">荣誉奖项</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="max-w-6xl mx-auto px-6 pb-32 space-y-28">
+
+        <!-- 教育背景 -->
+        <section class="animate-fade-in-up" style="animation-delay: 0.1s;">
+             <div class="flex items-center justify-center mb-12">
+                <h2 class="text-2xl font-semibold text-slate-800 tracking-tight relative">
+                    教育背景
+                    <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"></span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 硕士 -->
+                <div class="glass-card card-tint-blue p-8 rounded-3xl relative group overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <!-- PKU Logo -->
+                            <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center p-1 overflow-hidden">
+                                <img src="https://logo.clearbit.com/pku.edu.cn" alt="PKU Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="text-xs font-mono text-blue-600 bg-blue-50/80 px-3 py-1 rounded-full border border-blue-100 self-center">2024 - 2027</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800">北京大学 | 硕士</h3>
+                        <p class="text-lg text-slate-600 font-medium">自然地理学</p>
+                        <p class="text-sm text-slate-400 mt-1">气候变化减缓与适应方向</p>
+                        <div class="mt-6 inline-flex items-center text-xs font-bold text-blue-500 uppercase tracking-wider border border-blue-100 bg-blue-50/50 px-3 py-1.5 rounded-lg">
+                            <i class="fas fa-globe-asia mr-2"></i>城市与环境学院
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 双学位 -->
+                <div class="glass-card card-tint-purple p-8 rounded-3xl relative group overflow-hidden">
+                    <div class="relative z-10">
+                         <div class="flex justify-between items-start mb-6">
+                            <!-- PKU Logo -->
+                            <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center p-1 overflow-hidden">
+                                <img src="https://logo.clearbit.com/pku.edu.cn" alt="PKU Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="text-xs font-mono text-purple-600 bg-purple-50/80 px-3 py-1 rounded-full border border-purple-100 self-center">2021 - 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800">北京大学 | 双学位</h3>
+                        <p class="text-lg text-slate-600 font-medium">经济学</p>
+                        <p class="text-sm text-slate-400 mt-1">跨学科背景</p>
+                        <div class="mt-6 inline-flex items-center text-xs font-bold text-purple-500 uppercase tracking-wider border border-purple-100 bg-purple-50/50 px-3 py-1.5 rounded-lg">
+                            <i class="fas fa-chart-line mr-2"></i>国家发展研究院
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 本科 -->
+                <div class="glass-card card-tint-green p-8 rounded-3xl relative group overflow-hidden md:col-span-1">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <!-- PKU Logo -->
+                            <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center p-1 overflow-hidden">
+                                <img src="https://logo.clearbit.com/pku.edu.cn" alt="PKU Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="text-xs font-mono text-emerald-600 bg-emerald-50/80 px-3 py-1 rounded-full border border-emerald-100 self-center">2020 - 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-800">北京大学 | 本科</h3>
+                        <p class="text-lg text-slate-600 font-medium">自然地理与资源环境</p>
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold bg-amber-50 text-amber-600 rounded-lg border border-amber-100">
+                                <i class="fas fa-star mr-1 text-[10px]"></i>荣誉学位
+                            </span>
+                            <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold bg-slate-100 text-slate-500 rounded-lg border border-slate-200">
+                                单学期最高绩点 3.95
+                            </span>
+                        </div>
+                        <div class="mt-6 inline-flex items-center text-xs font-bold text-emerald-600 uppercase tracking-wider border border-emerald-100 bg-emerald-50/50 px-3 py-1.5 rounded-lg">
+                            <i class="fas fa-tree mr-2"></i>城市与环境学院
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技能 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-center">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-5 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 mr-2"></span> 专业技能 & 证书
+                    </h4>
+                    <div class="flex flex-wrap gap-2.5 mb-6">
+                        <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs rounded-md font-semibold border border-blue-100">Python</span>
+                        <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs rounded-md font-semibold border border-blue-100">R</span>
+                        <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs rounded-md font-semibold border border-blue-100">MATLAB</span>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-600 text-xs rounded-md font-semibold border border-purple-100">机器学习</span>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-600 text-xs rounded-md font-semibold border border-purple-100">神经网络</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-600 text-xs rounded-md font-semibold border border-green-100">ArcGIS</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-600 text-xs rounded-md font-semibold border border-green-100">GEE</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md font-semibold border border-slate-100">SPSS</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md font-semibold border border-slate-100">Linux</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md font-semibold border border-slate-100">PowerPoint</span>
+                        <span class="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-md font-semibold border border-slate-100">Excel</span>
+                    </div>
+                    <div class="space-y-3 border-t border-slate-100 pt-5">
+                        <div class="text-sm text-slate-600 flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2.5"></i> 
+                            <span>银行业/证券业专业人员资格</span>
+                        </div>
+                        <div class="text-sm text-slate-600 flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2.5"></i>
+                            <span>TOFEL 108 | GRE 328 | 国家二级翻译</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 荣誉奖励 -->
+        <section class="animate-fade-in-up" style="animation-delay: 0.2s;">
+             <div class="flex items-center justify-center mb-10">
+                <h2 class="text-2xl font-semibold text-slate-800 tracking-tight relative">
+                    荣誉奖励
+                    <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-1 bg-gradient-to-r from-yellow-300 to-orange-300 rounded-full"></span>
+                </h2>
+            </div>
+            
+            <div class="bg-white/60 border border-white rounded-[2.5rem] p-8 md:p-12 text-center shadow-soft backdrop-blur-md">
+                <p class="text-slate-400 text-xs mb-8 font-bold uppercase tracking-[0.2em]">
+                    Selected Honors & Awards
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <!-- 黄色+图标 -->
+                    <div class="tag-cloud-item tag-gold shadow-sm"><i class="fas fa-crown text-amber-500 mr-2"></i> 国家奖学金</div>
+                    <div class="tag-cloud-item tag-gold shadow-sm"><i class="fas fa-medal text-amber-500 mr-2"></i> 北京市高等学校优秀毕业生</div>
+                    <div class="tag-cloud-item tag-gold shadow-sm"><i class="fas fa-star text-amber-500 mr-2"></i> 入选2024毕业生风采展 (Top 0.5%)</div>
+                    <div class="tag-cloud-item tag-gold shadow-sm"><i class="fas fa-trophy text-amber-500 mr-2"></i> 北京大学三好学生标兵 (Top 1%)</div>
+                    
+                    <!-- 蓝色 -->
+                    <div class="tag-cloud-item tag-blue">北京大学三好学生 (全部4次综测)</div>
+                    <div class="tag-cloud-item tag-blue">北京大学优秀毕业生</div>
+                    <div class="tag-cloud-item tag-blue">北京大学一等奖学金</div>
+                    <div class="tag-cloud-item tag-blue">北京大学未名地理学士</div>
+                    <div class="tag-cloud-item tag-blue">黄廷方/信和优秀学生海外交流奖学金</div>
+
+                    <!-- 紫色 -->
+                    <div class="tag-cloud-item tag-purple">全国高校地理竞赛第一名、最佳个人 (两次)</div>
+                    <div class="tag-cloud-item tag-purple">全国大学生GIS应用技能大赛一等奖</div>
+                    <div class="tag-cloud-item tag-purple">全国地理科学拔尖计划学术会议二等奖</div>
+
+                    <!-- 浅棕色 -->
+                    <div class="tag-cloud-item tag-brown">北京大学优秀学生论文</div>
+                    <div class="tag-cloud-item tag-brown">北京大学志愿者工作突出个人</div>
+                    <div class="tag-cloud-item tag-brown">优秀学生干部</div>
+                    <div class="tag-cloud-item tag-brown">优秀助教</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心经历 -->
+        <section class="animate-fade-in-up" style="animation-delay: 0.3s;">
+            <div class="flex flex-col items-center mb-12">
+                <h2 class="text-2xl font-semibold text-slate-800 tracking-tight mb-8 relative">
+                    核心经历
+                    <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-1 bg-gradient-to-r from-green-300 to-teal-300 rounded-full"></span>
+                </h2>
+                
+                <div class="bg-slate-100/80 p-1.5 rounded-xl inline-flex shadow-inner backdrop-blur-sm">
+                    <button onclick="switchTab('internship')" id="btn-internship" class="px-8 py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm bg-white text-slate-800 transform scale-100">
+                        实习
+                    </button>
+                    <button onclick="switchTab('project')" id="btn-project" class="px-8 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 hover:bg-white/50">
+                        项目
+                    </button>
+                    <button onclick="switchTab('org')" id="btn-org" class="px-8 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-700 hover:bg-white/50">
+                        组织
+                    </button>
+                </div>
+            </div>
+
+            <!-- 实习经历 Tab -->
+            <div id="internship" class="tab-content active space-y-5 border-l-2 border-slate-200 ml-4 md:ml-10 pl-8 md:pl-12 relative">
+                
+                <!-- HSBC -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-blue-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <!-- 官方LOGO -->
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/hsbc.com" alt="HSBC Logo" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">汇丰银行（中国）</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">可持续发展部实习生</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-blue-500 bg-blue-50 px-2 py-1 rounded-md">2025.08 - 2025.11</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• <strong>碳市场研究：</strong>开展中国碳市场政策与机制研究，系统分析中国碳排放权交易市场与自愿减排交易市场发展历程与政策框架，独立撰写完成多份分析报告，研究成果作为决策参考被报送至全部门及汇丰全球气候总监，获部门总监点名认可。</p>
+                                <p>• <strong>自然信息披露：</strong>参与部门自然相关财务信息披露研究，调研分析国内重点行业企业自然信息披露现状与实施挑战，识别生物多样性保护及自然资源领域的金融产品创新机遇。</p>
+                                <p>• <strong>绿色航运金融：</strong>参与部门航运业绿色转型研究，评估主流绿色减排路径技术成熟度与经济可行性，深入分析国内外蓝色金融创新实践。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LONGi -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-blue-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/longi.com" alt="LONGi Logo" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">隆基绿能</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">战略管理中心实习生</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-blue-500 bg-blue-50 px-2 py-1 rounded-md">2025.05 - 2025.08</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• <strong>光伏回收战略：</strong>主导全球光伏组件退役趋势及市场需求研究，对欧美中三地行业现状进行对比分析并提出“制造端责任延伸+回收端专业协作”的产业生态构建方案，构建涵盖技术可行性、经济性与减排潜力的评估体系。</p>
+                                <p>• <strong>水资源管理：</strong>系统评估公司运营水压力风险，基于ISO 14046标准评估公司水管理绩效并识别合规差距，撰写1.2万字《光伏组件水足迹—欧盟法规与认证规则研究》报告。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SynTao -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-blue-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/syntaogf.com" alt="SynTao Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full bg-teal-50 text-teal-600 flex items-center justify-center font-bold\'>ST</div>'">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">商道融绿咨询</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">绿色金融&ESG数据分析实习生</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-blue-500 bg-blue-50 px-2 py-1 rounded-md">2023.05 - 2023.12</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• <strong>环境信披评估：</strong>深度参与《深圳市金融机构环境信息披露报告》研究编制工作，完成国内首个城市尺度环境信披政策效果评估，构建包含11维度、4级110项指标的量化评估体系。</p>
+                                <p>• <strong>气候风险建模：</strong>基于Python与ArcPy针对全球气候物理风险进行多年份、多情景、多维度数据计算与分析，开发客户资产气候风险的定量评估方法。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EY -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-blue-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/ey.com" alt="EY Logo" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">安永华明会计师事务所</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">可持续发展部项目实习生</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-blue-500 bg-blue-50 px-2 py-1 rounded-md">2022.07 - 2022.09</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• <strong>ESG咨询：</strong>结合气候变化与经济学的交叉知识对客户企业气候物理风险及转型风险进行定量评估，识别关键风险敞口，参与多个行业龙头企业客户的ESG评估与咨询项目。</p>
+                                <p>• <strong>对标分析：</strong>进行多行业ESG报告对标分析，针对能源、化工、制造、金融等多个重点行业，对比分析国内外典型企业的ESG报告框架、披露重点及实践差异。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目经历 Tab -->
+            <div id="project" class="tab-content space-y-5 border-l-2 border-slate-200 ml-4 md:ml-10 pl-8 md:pl-12 relative">
+                 <!-- Project 1: Photovoltaic -->
+                 <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-purple-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-orange-200 flex-shrink-0">
+                                    <i class="fas fa-solar-panel text-xl drop-shadow-md"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">光伏发电研究项目（北京大学）</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">小组负责人</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-purple-500 bg-purple-50 px-2 py-1 rounded-md">2024.10 - 2025.05</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 牵头 3 人跨学科团队，基于GEE云计算平台与Matlab搭建 “数据处理 - 特征提取 - 模型验证” 全流程分析框架，运用随机森林、SVM、多层神经网络等算法完成 100GB + 遥感数据的批量处理。</p>
+                                <p>• 构建相应耦合机理模型，首次在全球尺度量化光伏电站气候效应的空间异质性并提供机理解释，撰写30页的在投论文。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ecosystem -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-purple-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-200 flex-shrink-0">
+                                    <i class="fas fa-seedling text-xl drop-shadow-md"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">生态系统生态学多模型研究</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">小组负责人</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-purple-500 bg-purple-50 px-2 py-1 rounded-md">2024.09 - 2025.01</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 带领4人团队完成长三角NPP计算研究，统筹团队分工，负责核心算法设计与结果分析。整合 GLASS、ERA5等多源多维多尺度数据，构建时序数据集。</p>
+                                <p>• 主导多模型性能对比实验，建立三层评估体系，揭示中小样本下 BP/RF 泛化最优、LSTM适配时序预测的核心规律。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Strategy (Coffee) -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-purple-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-700 to-orange-900 flex items-center justify-center text-white shadow-lg shadow-orange-200/50 flex-shrink-0">
+                                    <i class="fas fa-mug-hot text-xl drop-shadow-md"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">企业战略研究项目（北京大学）</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">小组负责人</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-purple-500 bg-purple-50 px-2 py-1 rounded-md">2024.03 - 2024.06</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 融合GIS空间分析与企业战略理论，通过GeoPandas、Gdal等Python库整合万余门店POI数据，结合企业年报与统计公报等数据拆解星巴克与瑞幸的差异化扩张路径。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 4: Yale -->
+                 <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-purple-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/yale.edu" alt="Yale Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full bg-blue-900 text-white flex items-center justify-center font-bold text-xs\'>YALE</div>'">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">气候变化与社经交叉研究（耶鲁）</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">独立完成</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-purple-500 bg-purple-50 px-2 py-1 rounded-md">2023.06 - 2023.08</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 运用Python整合数值模拟模型、古气候重建、古文明考古学等领域多元多维异构数据，完成数据标准化、关联性分析与可视化建模，提出“恢复力阈值”理论框架。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 组织经历 Tab -->
+            <div id="org" class="tab-content space-y-5 border-l-2 border-slate-200 ml-4 md:ml-10 pl-8 md:pl-12 relative">
+                <!-- Org 1: PKU Youth -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-green-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/pku.edu.cn" alt="PKU Logo" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">共青团北京大学委员会</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">讲座中心负责人、部长助理</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-green-500 bg-green-50 px-2 py-1 rounded-md">2021.09 - 2022.10</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 领导20人团队，负责北京大学顶级学术文化品牌“北大讲座”的策划、组织与执行全流程，带领团队从“高质量、宽视野、新形式”三个维度充分调动院系单位与社团组织。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Org 2: PKU Hall -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-green-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-white shadow-lg shadow-red-200 flex-shrink-0">
+                                    <i class="fas fa-theater-masks text-xl drop-shadow-md"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">北京大学百周年纪念讲堂</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">学生助理-大型活动策划</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-green-500 bg-green-50 px-2 py-1 rounded-md">2022.09 - 2025.09</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 统筹北大党委宣传部、会议中心等部门主办的十余场大型艺术演出全流程执行，连续2年负责北京大学年度大型演出统筹工作，协调多方社会与校内职能部门。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Org 3: PKU School -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-green-200 transition-all">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/pku.edu.cn" alt="PKU Logo" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">北京大学城市与环境学院</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">思政实践助教</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-green-500 bg-green-50 px-2 py-1 rounded-md">2024.06 - 2024.07</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 组织学院10余名学生赴安阳开展7天思政实践，完成课程实施方案制定与核心内容统筹，牵头组织行前动员会与宣传工作说明会，提出“发现思政”教学模式。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Org 4: UNESCO -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-green-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white border border-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0 p-1 shadow-sm">
+                                    <img src="https://logo.clearbit.com/unesco.org" alt="UNESCO Logo" class="w-full h-full object-contain" onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\'w-full h-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs\'>UNESCO</div>'">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">全球大学气候变化联盟 & UNESCO</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">活动策划</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-green-500 bg-green-50 px-2 py-1 rounded-md">2024.07 - 2024.10</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 担任第四届全球青年零碳未来峰会执行负责人，深度参与从议程设计到成果发布的全周期运营，联动GAUC（全球大学气候变化联盟）成员高校及UNESCO、世界银行等7家国际机构。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Org 5: Winter Olympics -->
+                <div class="relative group cursor-pointer" onclick="toggleDetails(this)">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card p-7 rounded-2xl relative group-hover:border-green-200 transition-all">
+                         <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-200 flex-shrink-0">
+                                    <i class="fas fa-snowflake text-xl drop-shadow-md"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800">北京2022年冬奥会组委会</h3>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">反兴奋剂陪护员</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-mono text-green-500 bg-green-50 px-2 py-1 rounded-md">2022.01 - 2022.04</span>
+                                <i class="fas fa-chevron-down text-slate-300 chevron-icon mt-3 text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="expandable-content">
+                            <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+                                <p>• 负责奥运村检查站运动员站内准备流程执行，累计为200余名国内外运动员提供流程引导和咨询服务，承担IOC、WADA等国际组织的现场对接与翻译工作，获北京大学志愿者突出贡献个人表彰。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="bg-white/50 backdrop-blur-sm py-10 border-t border-white mt-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+                <a href="http://www.ues.pku.edu.cn/xgtw/xsfc/88e0ff69786a4e17a2d12a490decd179.htm" target="_blank" class="group flex items-center px-5 py-2 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-500 hover:text-blue-600 hover:border-blue-200 hover:shadow-sm transition-all duration-300">
+                    学院官方个人介绍主页 <i class="fas fa-external-link-alt ml-2 text-[10px] opacity-50 group-hover:opacity-100"></i>
+                </a>
+                <a href="https://www.szgfa.com/news_view.aspx?nid=2&typeid=4&id=1608" target="_blank" class="group flex items-center px-5 py-2 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-500 hover:text-blue-600 hover:border-blue-200 hover:shadow-sm transition-all duration-300">
+                    个人作品 <i class="fas fa-external-link-alt ml-2 text-[10px] opacity-50 group-hover:opacity-100"></i>
+                </a>
+            </div>
+
+             <div class="text-xs text-slate-400 font-medium tracking-wide">
+                &copy; 2025 张一铭. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab 切换逻辑
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('button[id^="btn-"]');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-800', 'shadow-sm', 'scale-100');
+                btn.classList.add('text-slate-500', 'hover:bg-white/50');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            const activeBtn = document.getElementById('btn-' + tabName);
+            activeBtn.classList.remove('text-slate-500', 'hover:bg-white/50');
+            activeBtn.classList.add('bg-white', 'text-slate-800', 'shadow-sm', 'scale-100');
+        }
+
+        function toggleDetails(element) {
+            element.classList.toggle('expanded');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+        });
+    </script>
+</body>
+</html>
